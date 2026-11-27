@@ -31,7 +31,7 @@ conquistas:
     titulo: Campeã do Mato-grossense Feminino Sub-17 com o Ação
     titulo_en: Mato Grosso U-17 Women's Championship winner with Ação
     titulo_es: Campeona del Mato-grossense Femenino Sub-17 con Ação
-so_link: true
+so_link: false
 rascunho: false
 exemplo: false
 ---
