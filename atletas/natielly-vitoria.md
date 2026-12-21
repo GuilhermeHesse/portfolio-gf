@@ -29,9 +29,9 @@ trajetoria:
   - clube: Avaí Kindermann
 minutagem:
   temporada: "2026"
-  minutos: 562
-  jogos: 12
-  titular: 6
+  minutos: 1001
+  jogos: 22
+  titular: 16
   atualizado: 2026-12-21
   competicoes:
     - competicao: Brasileiro Feminino Sub-17
@@ -40,6 +40,18 @@ minutagem:
       titular: 4
       minutos: 328
       gols: 1
+    - competicao: Liga de Desenvolvimento Feminina Sub-14
+      time: Avaí/Kindermann (SC)
+      jogos: 5
+      titular: 5
+      minutos: 250
+      gols: 0
+    - competicao: Copa Santa Catarina Feminina Sub-15
+      time: Avaí/Kindermann (SC)
+      jogos: 5
+      titular: 5
+      minutos: 189
+      gols: 3
     - competicao: Copa Santa Catarina Feminina Sub-17
       time: Avaí/Kindermann (SC)
       jogos: 4
