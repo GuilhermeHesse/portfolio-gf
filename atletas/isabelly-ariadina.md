@@ -8,8 +8,8 @@ categoria_idade: Sub-20
 posicao: Lateral-esquerda
 posicao_secundaria: Lateral-direita
 nascimento: 2008-08-02
-altura: 1,64
-peso: "54"
+altura: 1,68
+peso: "56"
 pe_dominante: Ambidestra
 nacionalidade: Brasileira
 clube_atual: Ação - MT
