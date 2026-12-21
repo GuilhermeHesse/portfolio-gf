@@ -16,7 +16,7 @@ ultimo_clube: Flamengo de São Pedro / Gurias do Yucumã
 situacao: Livre para negociações
 situacao_en: Open to negotiations
 situacao_es: Libre para negociaciones
-video: https://youtu.be/3Sx9DkeQcGc
+video: https://youtu.be/DlpxlPWVGbw
 galeria:
   - /fotos/madu-jogo-defesa.jpg
   - /fotos/madu-retrato-bracos-cruzados.jpg
