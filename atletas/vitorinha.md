@@ -18,6 +18,11 @@ situacao: Livre para negociações
 situacao_en: Open to negotiations
 situacao_es: Libre para negociaciones
 video: https://youtu.be/CDZDVafGL5c
+videos:
+  - titulo: Gols da temporada 2026
+    titulo_en: 2026 season goals
+    titulo_es: Goles de la temporada 2026
+    url: https://youtube.com/shorts/_dx72TahEFw
 galeria:
   - /fotos/vitorinha-juventude-se.jpg
   - /fotos/whatsapp-image-2026-10-22-at-112336.jpeg

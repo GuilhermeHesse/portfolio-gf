@@ -440,7 +440,7 @@ async function lerAtletas() {
       .map((v) => {
         const id = idYoutube(v.url);
         if (!id) aviso(`${rotulo}: link de vídeo extra não reconhecido "${v.url}".`);
-        return id ? { titulo: v.titulo, id } : null;
+        return id ? { titulo: v.titulo, titulo_en: v.titulo_en, titulo_es: v.titulo_es, id } : null;
       })
       .filter(Boolean);
 
@@ -1107,7 +1107,7 @@ function paginaAtleta(a, idioma, versoes) {
         ? `<div class="videos-extras">
       ${a.videosExtras
         .map((v) => {
-          const titulo = v.titulo || t.videoExtra;
+          const titulo = (idioma !== 'pt' && v[`titulo_${idioma}`]) || v.titulo || t.videoExtra;
           return `<figure>${blocoVideo(v, `${titulo} — ${a.nome}`, a, idioma)}<figcaption>${esc(titulo)}</figcaption></figure>`;
         })
         .join('\n      ')}

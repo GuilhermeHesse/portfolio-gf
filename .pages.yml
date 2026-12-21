@@ -192,6 +192,12 @@ content:
             label: Título
             type: string
             description: "Ex.: Jogo completo vs. Clube X"
+          - name: titulo_en
+            label: Título em inglês (opcional)
+            type: string
+          - name: titulo_es
+            label: Título em espanhol (opcional)
+            type: string
           - name: url
             label: Link do YouTube
             type: string
