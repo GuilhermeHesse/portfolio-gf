@@ -31,6 +31,23 @@ conquistas:
     titulo: Campeã do Mato-grossense Feminino Sub-17 com o Ação
     titulo_en: Mato Grosso U-17 Women's Championship winner with Ação
     titulo_es: Campeona del Mato-grossense Femenino Sub-17 con Ação
+minutagem:
+  temporada: "2026"
+  minutos: 320
+  jogos: 6
+  titular: 6
+  atualizado: 2026-12-21
+  competicoes:
+    - competicao: Mato-grossense Feminino Sub-15
+      time: Ação (MT)
+      jogos: 4
+      titular: 4
+      minutos: 200
+    - competicao: Mato-grossense Feminino Sub-17
+      time: Ação (MT)
+      jogos: 2
+      titular: 2
+      minutos: 120
 so_link: false
 rascunho: false
 exemplo: false

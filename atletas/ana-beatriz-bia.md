@@ -1,7 +1,7 @@
 ---
 nome: Ana Beatriz "BIA"
 nome_completo: Ana Beatriz Nascimento de Assis
-foto: /fotos/bia-estrela-potiguar.jpg
+foto: /fotos/whatsapp-image-2026-10-22-at-102011-4.jpeg
 foco: centro
 categoria: Feminino
 categoria_idade: Profissional
@@ -19,7 +19,7 @@ situacao_en: Open to negotiations
 situacao_es: Libre para negociaciones
 video: https://youtu.be/Z8m3ULFjrSM
 galeria:
-  - /fotos/whatsapp-image-2026-10-22-at-102011-4.jpeg
+  - /fotos/bia-estrela-potiguar.jpg
   - /fotos/whatsapp-image-2026-10-22-at-102011.jpeg
   - /fotos/whatsapp-image-2026-10-22-at-102011-2.jpeg
   - /fotos/whatsapp-image-2026-10-22-at-102011-3.jpeg
@@ -39,11 +39,14 @@ estatisticas:
   - rotulo: Gols
     valor: "7"
     obs: Potiguar Feminino 2026 · Estrela Potiguar
+  - rotulo: Gols
+    valor: "2"
+    obs: Cearense Feminino 2026 · R4 Esporte Clube
 minutagem:
   temporada: "2026"
-  minutos: 725
-  jogos: 15
-  titular: 7
+  minutos: 801
+  jogos: 16
+  titular: 8
   atualizado: 2026-12-21
   competicoes:
     - competicao: Potiguar Feminino
@@ -60,10 +63,10 @@ minutagem:
       gols: 0
     - competicao: Cearense Feminino
       time: R4 Esporte Clube (CE)
-      jogos: 2
-      titular: 2
-      minutos: 180
-      gols: 0
+      jogos: 3
+      titular: 3
+      minutos: 256
+      gols: 2
     - competicao: Copa do Brasil Feminina
       time: R4 Esporte Clube (CE)
       jogos: 1

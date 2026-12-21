@@ -26,16 +26,16 @@ trajetoria:
     clube: Ação - MT
 minutagem:
   temporada: "2026"
-  minutos: 783
-  jogos: 14
-  titular: 11
-  atualizado: 2026-11-13
+  minutos: 1054
+  jogos: 20
+  titular: 14
+  atualizado: 2026-12-21
   competicoes:
     - competicao: Brasileiro Feminino Sub-17
       time: Ação (MT)
       jogos: 6
       titular: 6
-      minutos: 420
+      minutos: 507
       gols: 0
     - competicao: Mato-grossense Feminino
       time: Ação (MT)
@@ -43,11 +43,23 @@ minutagem:
       titular: 4
       minutos: 278
       gols: 0
+    - competicao: Mato-grossense Feminino Sub-20
+      time: Ação (MT)
+      jogos: 5
+      titular: 3
+      minutos: 168
+      gols: 3
     - competicao: Brasileiro Feminino Sub-20
       time: Ação (MT)
       jogos: 3
       titular: 1
       minutos: 85
+      gols: 0
+    - competicao: Copinha Feminina
+      time: Ação (MT)
+      jogos: 1
+      titular: 0
+      minutos: 16
       gols: 0
 so_link: false
 rascunho: false

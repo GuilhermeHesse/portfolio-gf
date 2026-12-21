@@ -24,7 +24,7 @@ galeria:
   - /fotos/marina-neves-treino-1.jpg
 minutagem:
   temporada: 2025–2026
-  atualizado: 2026-11-18
+  atualizado: 2026-12-21
   competicoes:
     - ano: "2026"
       competicao: Mineiro Feminino Sub-20
@@ -43,7 +43,7 @@ minutagem:
       time: Cruzeiro (MG)
       jogos: 1
       titular: 0
-      minutos: 25
+      minutos: 45
     - ano: "2025"
       competicao: Mineiro Feminino Sub-17
       time: Betim Futebol (MG)

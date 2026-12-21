@@ -48,11 +48,17 @@ estatisticas:
   - rotulo: Gols
     valor: "1"
     obs: Copa Maria Bonita 2026 · Juventude-SE
+  - rotulo: Gols
+    valor: "3"
+    obs: Cearense Feminino 2026 · R4 Esporte Clube
+  - rotulo: Gols
+    valor: "1"
+    obs: Brasileiro Feminino A3 2026 · R4 Esporte Clube
 minutagem:
   temporada: "2026"
-  minutos: 898
-  jogos: 13
-  titular: 10
+  minutos: 1162
+  jogos: 16
+  titular: 13
   atualizado: 2026-12-21
   competicoes:
     - competicao: Copa Maria Bonita
@@ -71,6 +77,12 @@ minutagem:
       titular: 8
       minutos: 659
       gols: 1
+    - competicao: Cearense Feminino
+      time: R4 Esporte Clube (CE)
+      jogos: 3
+      titular: 3
+      minutos: 264
+      gols: 3
     - competicao: Copa do Brasil Feminina
       time: R4 Esporte Clube (CE)
       jogos: 1

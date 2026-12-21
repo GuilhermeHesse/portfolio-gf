@@ -30,6 +30,18 @@ conquistas:
   - ano: "2024"
     titulo: " campeã paranaense no Paraná clube feminino com o sub17"
   - {}
+minutagem:
+  temporada: "2026"
+  minutos: 126
+  jogos: 4
+  titular: 1
+  atualizado: 2026-12-21
+  competicoes:
+    - competicao: Paranaense Feminino Sub-17
+      time: Paraná Clube (PR)
+      jogos: 4
+      titular: 1
+      minutos: 126
 so_link: false
 rascunho: false
 exemplo: false

@@ -52,10 +52,10 @@ conquistas:
 instagram: madu_duarte.12
 minutagem:
   temporada: "2026"
-  minutos: 843
-  jogos: 10
-  titular: 9
-  atualizado: 2026-11-13
+  minutos: 933
+  jogos: 11
+  titular: 10
+  atualizado: 2026-12-21
   competicoes:
     - competicao: Gauchão Feminino
       time: Flamengo de São Pedro (RS)
@@ -67,6 +67,11 @@ minutagem:
       jogos: 2
       titular: 2
       minutos: 180
+    - competicao: Copinha Feminina
+      time: Ação SAF (MT)
+      jogos: 1
+      titular: 1
+      minutos: 90
 so_link: false
 rascunho: false
 exemplo: false
