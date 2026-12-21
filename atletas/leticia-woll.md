@@ -17,9 +17,10 @@ ultimo_clube: Flamengo de São Pedro/ Gurias do Yucumã
 situacao: Vigente
 situacao_en: In effect
 situacao_es: En efecto
-video: https://youtu.be/6mkrMoIPvBc
+video: https://youtu.be/ZLypqIPWkFM
 videos:
-  - titulo: Highligths
+  - url: https://youtu.be/6mkrMoIPvBc
+  - titulo: Highlights
     url: https://youtube.com/watch?v=VKaFDqgNHIM&is=PziUGNglf0MpO9m1
 galeria:
   - /fotos/sem-titulo.jpg
