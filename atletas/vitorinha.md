@@ -12,25 +12,47 @@ peso: "54"
 pe_dominante: Destra
 naturalidade: Simões - PI
 nacionalidade: Brasileira
-clube_atual: R4 Esporte Clube
+clube_atual: Juventude-SE
+ultimo_clube: R4 Esporte Clube
 situacao: Livre para negociações
 video: https://youtu.be/CDZDVafGL5c
 galeria:
+  - /fotos/vitorinha-juventude-se.jpg
   - /fotos/whatsapp-image-2026-10-22-at-112336.jpeg
   - /fotos/whatsapp-image-2026-10-22-at-1123361-1.jpeg
   - /fotos/whatsapp-image-2026-10-22-at-1123362.jpeg
 trajetoria:
+  - periodo: "2026"
+    clube: Juventude-SE
+    detalhe: Profissional
   - clube: R4 Esporte Clube
     detalhe: Profissional
   - clube: Abelhas Rainhas
     detalhe: Profissional
+conquistas:
+  - ano: "2026"
+    titulo: Vice-campeã do Campeonato Sergipano Feminino com o Juventude-SE
+    titulo_en: Sergipe State Women's Championship runner-up with Juventude-SE
+    titulo_es: Subcampeona del Campeonato Sergipano Femenino con Juventude-SE
+estatisticas:
+  - rotulo: Gols
+    valor: "4"
+    obs: Sergipano Feminino 2026 · Juventude-SE
+  - rotulo: Gols
+    valor: "1"
+    obs: Copa Maria Bonita 2026 · Juventude-SE
 minutagem:
   temporada: "2026"
-  minutos: 694
-  jogos: 9
-  titular: 8
-  atualizado: 2026-11-13
+  minutos: 898
+  jogos: 13
+  titular: 10
+  atualizado: 2026-12-21
   competicoes:
+    - competicao: Sergipano Feminino
+      time: Juventude-SE
+      jogos: 4
+      titular: 2
+      minutos: 204
     - competicao: Brasileiro Feminino A3
       time: R4 Esporte Clube (CE)
       jogos: 8
