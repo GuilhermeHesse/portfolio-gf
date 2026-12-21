@@ -258,6 +258,10 @@ content:
               - name: minutos
                 label: Minutos
                 type: number
+              - name: gols
+                label: Gols
+                type: number
+                description: "Aparece ao clicar no clube, na trajetória. Pode ser 0; em branco = não informado."
 
       # ------------------------------------------------ análise de desempenho
       - name: relatorios
@@ -321,6 +325,23 @@ content:
             label: Detalhe
             type: string
             description: "Ex.: Sub-20"
+          - name: jogos
+            label: Jogos por este clube (opcional)
+            type: number
+            description: "Ao clicar no clube, o perfil mostra os números dele. Em branco = soma da minutagem cadastrada para esse time."
+          - name: titular
+            label: Como titular (opcional)
+            type: number
+          - name: minutos
+            label: Minutos (opcional)
+            type: number
+          - name: gols
+            label: Gols (opcional)
+            type: number
+          - name: referencia
+            label: A que se referem os números (opcional)
+            type: string
+            description: "Ex.: Gauchão Feminino 2025"
       - name: conquistas
         label: Conquistas e destaques
         type: object

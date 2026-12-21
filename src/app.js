@@ -176,6 +176,48 @@
     });
   }
 
+  // Números por clube: clicar em um clube da trajetória troca o quadro "Números"; clicar de novo volta ao geral
+  const numeros = document.querySelector('[data-numeros]');
+  const botoesClube = [...document.querySelectorAll('[data-ver-clube]')];
+  if (numeros && botoesClube.length) {
+    const voltar = numeros.querySelector('[data-numeros-voltar]');
+    const linha = botoesClube[0].closest('.linha-tempo');
+    const coluna = numeros.closest('.detalhes__historia');
+    const ajustarColuna = () => coluna?.classList.toggle('detalhes__historia--fixa', coluna.offsetHeight < window.innerHeight - 120);
+    const mostrarClube = (clube) => {
+      numeros.querySelectorAll('[data-numeros-de]').forEach((quadro) => (quadro.hidden = quadro.dataset.numerosDe !== (clube ?? 'geral')));
+      botoesClube.forEach((b) => {
+        const ativo = b.dataset.verClube === clube;
+        b.setAttribute('aria-pressed', String(ativo));
+        b.closest('li').classList.toggle('linha-tempo__ativo', ativo);
+      });
+      linha.classList.toggle('linha-tempo--escolhido', clube !== null);
+      voltar.hidden = clube === null;
+      if (numeros.hasAttribute('data-numeros-vazio')) numeros.hidden = clube === null;
+      ajustarColuna();
+    };
+    ajustarColuna();
+    window.addEventListener('resize', ajustarColuna, { passive: true });
+    botoesClube.forEach((botao) =>
+      botao.addEventListener('click', () => {
+        const abrir = botao.getAttribute('aria-pressed') !== 'true';
+        mostrarClube(abrir ? botao.dataset.verClube : null);
+        if (!abrir) return;
+        // No celular (ou se o quadro estiver fora da tela), leva até os números
+        const caixa = numeros.getBoundingClientRect();
+        if (caixa.top < 80 || caixa.bottom > window.innerHeight) {
+          const suave = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          numeros.scrollIntoView({ behavior: suave ? 'smooth' : 'auto', block: caixa.height > window.innerHeight - 100 ? 'start' : 'center' });
+        }
+      }),
+    );
+    voltar.addEventListener('click', () => {
+      const ativo = botoesClube.find((b) => b.getAttribute('aria-pressed') === 'true');
+      mostrarClube(null);
+      ativo?.focus();
+    });
+  }
+
   // Painel lateral (três pontinhos do topo): atalhos e área da equipe
   const painel = document.querySelector('[data-painel]');
   const fundoPainel = document.querySelector('[data-painel-fundo]');

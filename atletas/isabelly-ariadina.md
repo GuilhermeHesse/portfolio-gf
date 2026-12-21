@@ -21,6 +21,9 @@ galeria:
   - /fotos/s.jpg
   - /fotos/sem-titulo-12.jpg
   - /fotos/sd.jpg
+trajetoria:
+  - periodo: "2026"
+    clube: Ação - MT
 minutagem:
   temporada: "2026"
   minutos: 783
@@ -33,16 +36,19 @@ minutagem:
       jogos: 6
       titular: 6
       minutos: 420
+      gols: 0
     - competicao: Mato-grossense Feminino
       time: Ação (MT)
       jogos: 5
       titular: 4
       minutos: 278
+      gols: 0
     - competicao: Brasileiro Feminino Sub-20
       time: Ação (MT)
       jogos: 3
       titular: 1
       minutos: 85
+      gols: 0
 so_link: false
 rascunho: false
 exemplo: false

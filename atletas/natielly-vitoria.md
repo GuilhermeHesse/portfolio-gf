@@ -39,11 +39,13 @@ minutagem:
       jogos: 5
       titular: 4
       minutos: 256
+      gols: 1
     - competicao: Catarinense Feminino
       time: Avaí/Kindermann (SC)
       jogos: 3
       titular: 0
       minutos: 103
+      gols: 0
 so_link: false
 rascunho: false
 exemplo: false

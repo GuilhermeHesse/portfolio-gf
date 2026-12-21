@@ -29,6 +29,11 @@ trajetoria:
     detalhe: Profissional
   - clube: Abelhas Rainhas
     detalhe: Profissional
+    jogos: 2
+    titular: 1
+    minutos: 46
+    gols: 0
+    referencia: Piauiense Feminino 2022
 conquistas:
   - ano: "2026"
     titulo: Vice-campeã do Campeonato Sergipano Feminino com o Juventude-SE
@@ -48,21 +53,28 @@ minutagem:
   titular: 10
   atualizado: 2026-12-21
   competicoes:
+    - competicao: Copa Maria Bonita
+      time: Juventude-SE
+      jogos: 1
+      gols: 1
     - competicao: Sergipano Feminino
       time: Juventude-SE
       jogos: 4
       titular: 2
       minutos: 204
+      gols: 4
     - competicao: Brasileiro Feminino A3
       time: R4 Esporte Clube (CE)
       jogos: 8
       titular: 8
       minutos: 659
+      gols: 1
     - competicao: Copa do Brasil Feminina
       time: R4 Esporte Clube (CE)
       jogos: 1
       titular: 0
       minutos: 35
+      gols: 0
 so_link: false
 rascunho: false
 exemplo: false

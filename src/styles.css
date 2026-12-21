@@ -1721,6 +1721,108 @@ select {
   font-size: 14px;
 }
 
+/* Clube com números: o item inteiro é clicável e troca o quadro "Números" */
+.linha-tempo__botao {
+  display: grid;
+  justify-items: start;
+  width: calc(100% + 44px);
+  margin: -8px 0 -8px -44px;
+  padding: 8px 12px 8px 44px;
+  border: 0;
+  border-radius: 12px;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.linha-tempo__botao:hover,
+.linha-tempo__ativo .linha-tempo__botao {
+  background: rgba(211, 173, 56, 0.1);
+}
+
+.linha-tempo__botao:focus-visible {
+  outline: 2px solid var(--ouro);
+  outline-offset: 2px;
+}
+
+.linha-tempo li:has(.linha-tempo__botao)::before {
+  z-index: 1;
+  pointer-events: none;
+}
+
+.linha-tempo--escolhido li::before,
+.linha-tempo--escolhido li:first-child::before {
+  border-color: var(--ouro-escuro);
+  background: var(--superficie);
+}
+
+.linha-tempo--escolhido li.linha-tempo__ativo::before {
+  border-color: var(--ouro);
+  background: var(--ouro);
+  box-shadow: 0 0 0 4px rgba(211, 173, 56, 0.25);
+}
+
+.linha-tempo__ver {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 4px;
+  color: var(--ouro-escuro);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.linha-tempo__ver svg {
+  width: 14px;
+  height: 14px;
+}
+
+.bloco--numeros {
+  scroll-margin-top: 96px;
+}
+
+/* No computador, a coluna dos números acompanha a rolagem e fica ao lado da trajetória (classe posta pelo app.js quando cabe na tela) */
+@media screen and (min-width: 981px) {
+  .detalhes__historia--fixa {
+    position: sticky;
+    top: 110px;
+    align-self: start;
+  }
+}
+
+.numeros-clube {
+  margin-bottom: 14px;
+  font-family: var(--serifa);
+  font-size: 1.4rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.numeros-clube small {
+  display: block;
+  color: var(--tinta-suave);
+  font-family: var(--sans, inherit);
+  font-size: 14px;
+  font-weight: 400;
+}
+
+.numeros-voltar {
+  margin-top: 14px;
+  padding: 8px 0;
+  border: 0;
+  background: none;
+  color: var(--ouro-escuro);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  cursor: pointer;
+}
+
 .conquistas {
   display: grid;
   gap: 12px;
@@ -2785,6 +2887,24 @@ select {
     margin-top: 1mm;
     color: #444;
     font-size: 6.5pt;
+  }
+
+  /* A ficha sai sempre com os números gerais, mesmo com um clube aberto na tela */
+  .bloco--so-tela,
+  .linha-tempo__ver,
+  .numeros-voltar,
+  [data-numeros-de]:not([data-numeros-de="geral"]) {
+    display: none !important;
+  }
+
+  [data-numeros-de="geral"] {
+    display: block !important;
+  }
+
+  .linha-tempo__botao {
+    margin: 0;
+    padding: 0;
+    background: none !important;
   }
 
   .linha-tempo li {

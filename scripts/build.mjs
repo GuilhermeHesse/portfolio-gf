@@ -262,10 +262,14 @@ function lerMinutagem(valor, rotulo) {
     const n = Number(texto(v).replace(/\./g, '').replace(',', '.'));
     return Number.isFinite(n) && n > 0 ? Math.round(n) : null;
   };
-  const competicoes = lista(valor.competicoes)
+  // "gols" aceita 0; em branco = não informado
+  const gols = (v) => (/^\d+$/.test(texto(v)) ? Number(texto(v)) : null);
+  const todas = lista(valor.competicoes)
     .filter((c) => typeof c === 'object')
-    .map((c) => ({ ano: texto(c.ano), competicao: texto(c.competicao), time: texto(c.time), jogos: numero(c.jogos), titular: numero(c.titular), minutos: numero(c.minutos) }))
-    .filter((c) => c.competicao && c.minutos);
+    .map((c) => ({ ano: texto(c.ano), competicao: texto(c.competicao), time: texto(c.time), jogos: numero(c.jogos), titular: numero(c.titular), titularInformado: texto(c.titular) !== '', minutos: numero(c.minutos), gols: gols(c.gols) }))
+    .filter((c) => c.competicao);
+  // Sem os minutos (ex.: súmula ainda não publicada), a competição conta só nos números por clube, não no campinho
+  const competicoes = todas.filter((c) => c.minutos);
   const somar = (itens, campo) => itens.reduce((s, c) => s + (c[campo] || 0), 0) || null;
   const soma = (campo) => somar(competicoes, campo);
   const minutos = numero(valor.minutos) || soma('minutos');
@@ -293,7 +297,70 @@ function lerMinutagem(valor, rotulo) {
     atualizado: lerData(texto(valor.atualizado), rotulo),
     competicoes,
     porAno,
+    todas,
   };
+}
+
+// Mesmo clube escrito de formas diferentes: "R4 - Ceará" = "R4 Esporte Clube (CE)", "Ação - MT" = "Ação SAF (MT)"
+const chaveClube = (nome) =>
+  slugify(
+    texto(nome)
+      .replace(/\([^)]*\)/g, ' ')
+      .replace(/\s+[-–]\s+.*$/, ' ')
+      .replace(/[-/]\s*[A-Z]{2}\s*$/, ' '),
+  )
+    .split('-')
+    .filter((p) => p && !['clube', 'club', 'esporte', 'futebol', 'fc', 'ec', 'sc', 'saf'].includes(p))
+    .join('-');
+
+// Números de cada clube da trajetória (mesma ordem de a.trajetoria; null = nada cadastrado).
+// Vêm dos campos preenchidos na própria trajetória ou, em branco, da soma da minutagem por time.
+function numerosPorClube(a) {
+  const m = a.minutagem;
+  const anosDe = (periodo) => {
+    const anos = (texto(periodo).match(/\d{4}/g) || []).map(Number);
+    if (!anos.length) return null;
+    return [Math.min(...anos), /atual/i.test(periodo) ? 9999 : Math.max(...anos)];
+  };
+  const doClube = a.trajetoria.map(() => []);
+  for (const c of m?.todas || []) {
+    const iguais = a.trajetoria.map((e, i) => i).filter((i) => chaveClube(a.trajetoria[i].clube) === chaveClube(c.time));
+    if (!iguais.length) {
+      if (a.trajetoria.length) aviso(`atletas/${a.slug}.md: o time "${c.time}" da minutagem não está na trajetória; os números dele não aparecem por clube.`);
+      continue;
+    }
+    // Clube repetido na trajetória (duas passagens): fica na passagem do ano da competição
+    const ano = Number(c.ano || (/^\d{4}$/.test(m.temporada) ? m.temporada : 0));
+    const noAno = iguais.find((i) => {
+      const p = anosDe(a.trajetoria[i].periodo);
+      return p && ano >= p[0] && ano <= p[1];
+    });
+    doClube[noAno ?? iguais[0]].push(c);
+  }
+  const inteiro = (v) => (/^\d+$/.test(texto(v)) ? Number(texto(v)) : null);
+  return a.trajetoria.map((e, i) => {
+    const comps = doClube[i];
+    const somar = (campo) => comps.reduce((s, c) => s + (c[campo] || 0), 0) || null;
+    const manual = ['jogos', 'titular', 'minutos', 'gols'].some((campo) => inteiro(e[campo]) !== null);
+    const numeros = manual
+      ? { jogos: inteiro(e.jogos), titular: inteiro(e.titular), minutos: inteiro(e.minutos), gols: inteiro(e.gols), semMinutos: [], referencia: [e.referencia].filter(Boolean) }
+      : {
+          jogos: somar('jogos'),
+          titular: comps.every((c) => c.titularInformado) ? somar('titular') : null,
+          minutos: somar('minutos'),
+          gols: comps.length && comps.every((c) => c.gols !== null) ? comps.reduce((s, c) => s + c.gols, 0) : null,
+          semMinutos: comps.filter((c) => !c.minutos).map((c) => c.competicao),
+          referencia: [...new Set(comps.map((c) => [c.competicao, c.ano || m.temporada].filter(Boolean).join(' ')))],
+        };
+    // Outros números cadastrados com o nome do clube na observação (ex.: Assistências · "Mineiro Sub-17 2025 · Betim")
+    const outros = a.estatisticas.filter((s) => {
+      if (!s.obs || chaveClube(s.obs.split('·').at(-1)) !== chaveClube(e.clube)) return false;
+      const r = slugify(s.rotulo);
+      return !(r === 'gols' && numeros.gols !== null) && !['jogos', 'partidas', 'minutos'].includes(r);
+    });
+    const vazio = numeros.jogos === null && numeros.minutos === null && numeros.gols === null && !outros.length;
+    return vazio ? null : { ...numeros, outros };
+  });
 }
 
 // Relatórios de desempenho em PDF (seção "Análise de desempenho"), do mais recente para o mais antigo
@@ -945,17 +1012,19 @@ function paginaAtleta(a, idioma, versoes) {
     .map(([rotulo, valor, html]) => `<div><dt>${esc(rotulo)}</dt><dd>${html ? valor : esc(valor)}</dd></div>`)
     .join('\n          ');
 
+  const porClube = numerosPorClube(a);
   const trajetoria = a.trajetoria.length
     ? `<div class="bloco">
           <h3 class="bloco__titulo">${esc(t.trajetoria)}</h3>
           <ol class="linha-tempo">
             ${a.trajetoria
-              .map(
-                (e) =>
-                  `<li>${e.periodo ? `<span class="linha-tempo__periodo">${esc(tr.termos(e.periodo))}</span>` : ''}<strong>${esc(e.clube)}</strong>${
+              .map((e, i) => {
+                const conteudo = `${e.periodo ? `<span class="linha-tempo__periodo">${esc(tr.termos(e.periodo))}</span>` : ''}<strong>${esc(e.clube)}</strong>${
                     e.detalhe ? `<span class="linha-tempo__detalhe">${esc(tr.termos(e.detalhe))}</span>` : ''
-                  }</li>`,
-              )
+                  }`;
+                if (!porClube[i]) return `<li>${conteudo}</li>`;
+                return `<li><button type="button" class="linha-tempo__botao" data-ver-clube="${i}" aria-pressed="false" aria-controls="numeros"${evento('Abriu números do clube', a, idioma)}>${conteudo}<span class="linha-tempo__ver">${esc(t.verNumeros)} ${icone.seta}</span></button></li>`;
+              })
               .join('\n            ')}
           </ol>
         </div>`
@@ -976,14 +1045,47 @@ function paginaAtleta(a, idioma, versoes) {
         </div>`
     : '';
 
-  const estatisticas = a.estatisticas.length
-    ? `<div class="bloco">
-          <h3 class="bloco__titulo">${esc(t.numeros)}</h3>
-          <dl class="estatisticas">
-            ${a.estatisticas
-              .map((e) => `<div><dt>${esc(tr.rotulo(e.rotulo))}${e.obs ? `<small>${esc(tr.termos(e.obs))}</small>` : ''}</dt><dd>${esc(e.valor)}</dd></div>`)
+  // "Números": a visão geral e, ao clicar em um clube da trajetória, os números daquele clube
+  const formato = new Intl.NumberFormat(t.htmlLang, { useGrouping: 'always' });
+  const quadros = (lista) => `<dl class="estatisticas">
+            ${lista
+              .map((e) => `<div><dt>${esc(tr.rotulo(e.rotulo))}${e.obs ? `<small>${esc(e.obs)}</small>` : ''}</dt><dd>${esc(e.valor)}</dd></div>`)
               .join('\n            ')}
-          </dl>
+          </dl>`;
+  const quadrosDe = (n) =>
+    [
+      n.jogos !== null && { rotulo: 'Jogos', valor: formato.format(n.jogos), obs: n.titular ? t.comoTitular(n.titular) : '' },
+      n.minutos !== null && { rotulo: 'Minutos', valor: formato.format(n.minutos), obs: n.semMinutos?.length ? t.minutosSem(n.semMinutos.map((c) => tr.termos(c)).join(', ')) : '' },
+      n.gols !== null && { rotulo: 'Gols', valor: formato.format(n.gols) },
+      ...(n.outros || []).map((e) => ({ ...e, obs: tr.termos(e.obs) })),
+    ].filter(Boolean);
+  const m = a.minutagem;
+  const geral = a.estatisticas.length
+    ? quadros(a.estatisticas.map((e) => ({ ...e, obs: e.obs ? tr.termos(e.obs) : '' })))
+    : m
+      ? `<p class="numeros-clube">${esc(t.temporada(m.temporada))}</p>
+          ${quadros(quadrosDe({ jogos: m.jogos, titular: m.titular, minutos: m.minutos, gols: m.todas.length && m.todas.every((c) => c.gols !== null) ? m.todas.reduce((s, c) => s + c.gols, 0) : null }))}`
+      : '';
+  const temClube = porClube.some(Boolean);
+  // Só o que foi cadastrado em "Números" sai na ficha em PDF; o resto é da tela
+  const estatisticas = geral || temClube
+    ? `<div class="bloco bloco--numeros${a.estatisticas.length ? '' : ' bloco--so-tela'}" id="numeros" data-numeros${geral ? '' : ' hidden data-numeros-vazio'}>
+          <h3 class="bloco__titulo">${esc(t.numeros)}</h3>
+          <div aria-live="polite">
+          <div data-numeros-de="geral">${geral}</div>
+          ${porClube
+            .map((n, i) =>
+              n
+                ? `<div data-numeros-de="${i}" hidden>
+          <p class="numeros-clube">${esc(a.trajetoria[i].clube)}${n.referencia.length ? `<small>${esc(n.referencia.map((r) => tr.termos(r)).join(' · '))}</small>` : ''}</p>
+          ${quadros(quadrosDe(n))}
+          </div>`
+                : '',
+            )
+            .filter(Boolean)
+            .join('\n          ')}
+          </div>
+          ${temClube ? `<button type="button" class="numeros-voltar" data-numeros-voltar hidden>${esc(geral ? t.numerosGeral : t.fechar)}</button>` : ''}
         </div>`
     : '';
 

@@ -51,21 +51,25 @@ minutagem:
       jogos: 4
       titular: 4
       minutos: 296
+      gols: 7
     - competicao: Brasileiro Feminino A3
       time: R4 Esporte Clube (CE)
       jogos: 8
       titular: 0
       minutos: 180
+      gols: 0
     - competicao: Cearense Feminino
       time: R4 Esporte Clube (CE)
       jogos: 2
       titular: 2
       minutos: 180
+      gols: 0
     - competicao: Copa do Brasil Feminina
       time: R4 Esporte Clube (CE)
       jogos: 1
       titular: 1
       minutos: 69
+      gols: 0
 so_link: false
 rascunho: false
 exemplo: false

@@ -34,10 +34,25 @@ trajetoria:
     detalhe: Profissional
   - clube: Cresspom - DF
     detalhe: Profissional
+    jogos: 4
+    titular: 1
+    minutos: 155
+    gols: 0
+    referencia: Brasileiro Feminino A3 e Copa do Brasil Feminina 2025
   - clube: Nacional - MG
     detalhe: Profissional
+    jogos: 2
+    titular: 0
+    minutos: 90
+    gols: 0
+    referencia: Brasileiro Feminino A3 2024
   - clube: Uberlândia
     detalhe: Profissional
+    jogos: 9
+    titular: 0
+    minutos: 183
+    gols: 0
+    referencia: Mineiro Feminino 2022 e 2023 · Brasileiro Feminino A3 2023
 conquistas:
   - ano: "2022"
     titulo: "acesso A3 pelo Uberlândia "
@@ -55,16 +70,19 @@ minutagem:
       jogos: 14
       titular: 10
       minutos: 988
+      gols: 1
     - competicao: Gauchão Feminino
       time: Flamengo de São Pedro (RS)
       jogos: 5
       titular: 4
       minutos: 350
+      gols: 1
     - competicao: Copa do Brasil Feminina
       time: Itacoatiara FC (AM)
       jogos: 1
       titular: 1
       minutos: 90
+      gols: 0
 so_link: false
 rascunho: false
 exemplo: false

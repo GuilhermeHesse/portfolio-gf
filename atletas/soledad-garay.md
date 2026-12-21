@@ -21,14 +21,34 @@ trajetoria:
   - periodo: "2025"
     clube: Club Libertad
     detalhe: Copa Libertadores (Argentina)
+    jogos: 7
+    titular: 0
+    minutos: 213
+    gols: 0
+    referencia: Copa Libertadores e Paraguaio Feminino 2025
   - periodo: 2023–2024
     clube: Club Cerro Porteño
+    jogos: 13
+    titular: 10
+    minutos: 827
+    gols: 0
+    referencia: Paraguaio Feminino 2023
   - periodo: "2022"
     clube: Libertad-Limpeño
     detalhe: Copa Libertadores (Equador)
+    jogos: 3
+    titular: 2
+    minutos: 215
+    gols: 0
+    referencia: Copa Libertadores 2022
   - periodo: "2022"
     clube: Club Cerro Porteño
     detalhe: Apertura e Clausura
+    jogos: 6
+    titular: 6
+    minutos: 540
+    gols: 1
+    referencia: Paraguaio Feminino 2022
   - periodo: "2021"
     clube: Deportivo Capiatá
   - periodo: 2018–2019

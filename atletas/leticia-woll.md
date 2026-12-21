@@ -30,9 +30,17 @@ galeria:
   - /fotos/sem-titulo-4.jpg
   - /fotos/sem-titulo-1.jpg
 trajetoria:
+  - periodo: "2026"
+    clube: Real Heips (RJ)
+    detalhe: Profissional
   - periodo: 2024 - 2025
     clube: Flamengo de São Pedro
     detalhe: Profissional
+    jogos: 8
+    titular: 8
+    minutos: 576
+    gols: 0
+    referencia: Gauchão Feminino 2025
   - periodo: 2021 - 2023
     clube: Libertad (Missiones Argentina)
     detalhe: Profissional
@@ -48,21 +56,25 @@ minutagem:
       jogos: 9
       titular: 8
       minutos: 428
+      gols: 1
     - competicao: Copa Rio Feminina
       time: Real Heips (RJ)
       jogos: 4
       titular: 4
       minutos: 338
+      gols: 0
     - competicao: Brasileiro Feminino A3
       time: Real Heips (RJ)
       jogos: 6
       titular: 3
       minutos: 297
+      gols: 0
     - competicao: Copa do Brasil Feminina
       time: Real Heips (RJ)
       jogos: 2
       titular: 1
       minutos: 41
+      gols: 0
 so_link: false
 rascunho: false
 exemplo: false
