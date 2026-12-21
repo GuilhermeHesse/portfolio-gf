@@ -15,6 +15,8 @@ nacionalidade: Brasileira
 clube_atual: Juventude-SE
 ultimo_clube: R4 Esporte Clube
 situacao: Livre para negociações
+situacao_en: Open to negotiations
+situacao_es: Libre para negociaciones
 video: https://youtu.be/CDZDVafGL5c
 galeria:
   - /fotos/vitorinha-juventude-se.jpg

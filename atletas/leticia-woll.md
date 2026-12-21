@@ -46,16 +46,16 @@ trajetoria:
     detalhe: Profissional
 minutagem:
   temporada: "2026"
-  minutos: 1104
-  jogos: 21
+  minutos: 1115
+  jogos: 22
   titular: 16
-  atualizado: 2026-11-13
+  atualizado: 2026-12-21
   competicoes:
     - competicao: Carioca Feminino
       time: Real Heips (RJ)
-      jogos: 9
+      jogos: 10
       titular: 8
-      minutos: 428
+      minutos: 439
       gols: 1
     - competicao: Copa Rio Feminina
       time: Real Heips (RJ)
